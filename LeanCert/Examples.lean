@@ -16,6 +16,7 @@ public import LeanCert.Examples.ML.Distillation
 public import LeanCert.Examples.ML.SineApprox
 public import LeanCert.Examples.ML.SineNetWeights
 public import LeanCert.Examples.BernsteinTest
+public import LeanCert.Examples.BernsteinDamping
 public import LeanCert.Examples.Li2CertificateTest
 public import LeanCert.Examples.EulerMascheroniBounds
 public import LeanCert.Examples.PNT_PsiBounds
