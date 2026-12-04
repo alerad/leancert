@@ -5,7 +5,8 @@ Imports are hoisted ahead of the private namespace used for each block. A
 regular `lean` fence must compile; `lean expect-error: <regex>` must be
 rejected by Lean with a diagnostic matching `<regex>` (a bare exit failure is
 not enough — an unrelated breakage such as "unknown tactic" must not satisfy
-a negative example). Import-only catalogues are checked against repository
+a negative example). The pattern matches only Lean error messages. Import-only
+catalogues are checked against repository
 module paths and against the import closure of the Lake targets, so a module
 that still exists but is no longer compiled by any target fails here. Their
 compilation itself is covered by the functional and downstream contract
@@ -15,8 +16,10 @@ targets. Use `text` only for output, mathematical shapes, and pseudocode.
 from __future__ import annotations
 
 import argparse
+from collections.abc import Iterator
 import concurrent.futures
 import dataclasses
+import json
 import re
 import subprocess
 import tempfile
@@ -107,6 +110,19 @@ def timeout_output(exc: subprocess.TimeoutExpired, timeout: int) -> str:
     raw = exc.stdout or b""
     output = raw.decode(errors="replace") if isinstance(raw, bytes) else raw
     return output + f"\nTimed out after {timeout}s"
+
+
+def lean_errors(output: str) -> Iterator[str]:
+    for line in output.splitlines():
+        try:
+            message = json.loads(line)
+        except json.JSONDecodeError:
+            # Lake can print its own messages before Lean starts.
+            continue
+        if isinstance(message, dict) and message.get("severity") == "error":
+            data = message.get("data")
+            if isinstance(data, str):
+                yield data
 
 
 def module_source(module: str) -> Path:
@@ -246,9 +262,10 @@ def compile_expected_error(
     module.write_text("\n".join(lines))
     try:
         proc = subprocess.run(
-            ["lake", "env", "lean", str(module)],
+            ["lake", "env", "lean", "--json", str(module)],
             cwd=ROOT,
-            text=True,
+            encoding="utf-8",
+            errors="replace",
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             timeout=timeout,
@@ -259,7 +276,7 @@ def compile_expected_error(
         return snippet, False, (
             proc.stdout + "\nExpected Lean to reject this snippet, but it compiled."
         )
-    if not expected.search(proc.stdout):
+    if not any(expected.search(message) for message in lean_errors(proc.stdout)):
         return snippet, False, (
             proc.stdout
             + "\nLean rejected this snippet, but not with the documented "
