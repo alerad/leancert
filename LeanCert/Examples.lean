@@ -5,6 +5,7 @@ public import LeanCert.Examples.Calculus
 public import LeanCert.Examples.Numerics
 public import LeanCert.Examples.Tactics
 public import LeanCert.Examples.Certificate
+public import LeanCert.Examples.ControlJacobian
 public import LeanCert.Examples.GlobalOptimization
 public import LeanCert.Examples.EdgeCases
 public import LeanCert.Examples.NeuralNet
