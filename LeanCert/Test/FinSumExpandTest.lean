@@ -26,6 +26,14 @@ namespace FinSumExpand.Test
 
 example (f : ℕ → ℝ) : ∑ k ∈ ({1, 3, 7} : Finset ℕ), f k = f 1 + f 3 + f 7 := by finsum_expand
 
+-- A repeated index contributes only once, including when the two inserts are separated.
+set_option leancert.trust "kernel" in
+example (f : ℕ → ℝ) : ∑ k ∈ ({1, 2, 1} : Finset ℕ), f k = f 2 + f 1 := by
+  finsum_expand
+
+example (f : ℕ → ℝ) : ∑ k ∈ ({2, 2, 1} : Finset ℕ), f k = f 2 + f 1 := by
+  finsum_expand!
+
 /-! ### Interval types (all 6 variants) -/
 
 example (f : ℕ → ℝ) : ∑ k ∈ Finset.Icc 1 3, f k = f 1 + f 2 + f 3 := by finsum_expand  -- Icc

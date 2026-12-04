@@ -11,7 +11,7 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Order.Interval.Finset.Nat
 public import LeanCert.Tactic.FinsetIntervalSimproc
--- `finsum_expand` certifies non-membership side goals with `native_decide` in the caller.
+-- `finsum_expand` certifies membership and non-membership side goals in the caller.
 public meta import Mathlib.Data.Finset.Insert
 public import Mathlib.Data.Fin.Tuple.Reflection
 public import Mathlib.Tactic.NormNum
@@ -51,13 +51,14 @@ macro "finsum_expand" : tactic =>
                    LeanCert.Tactic.FinsetInterval.Ioo_ofNat_ofNat,
                    LeanCert.Tactic.FinsetInterval.Iic_ofNat,
                    LeanCert.Tactic.FinsetInterval.Iio_ofNat]
-    -- Step 2: Repeatedly peel off elements until singleton or empty
+    -- Step 2: Peel off new elements and drop duplicate inserts.
     -- `with_reducible` keeps `rfl` from unfolding real arithmetic at every iteration, which
     -- exhausts the recursion limit on long sums since `repeat` nests.
     repeat (first
       | with_reducible rfl
       | simp only [Finset.sum_singleton]
-      | (rw [Finset.sum_insert (by leancert_verify_cert)]; try simp only [add_assoc]))
+      | (rw [Finset.sum_insert (by leancert_verify_cert)]; try simp only [add_assoc])
+      | rw [Finset.insert_eq_of_mem (by leancert_verify_cert)])
     -- Note: ∑ k ∈ ∅, f k = 0 definitionally, so rfl handles empty sums
     try rfl
   ))
