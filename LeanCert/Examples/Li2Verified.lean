@@ -5,10 +5,11 @@ Authors: LeanCert Contributors
 -/
 module
 
-public import LeanCert
 public import LeanCert.CertifiedBounds.Li2
 public import LeanCert.Engine.Integrate
+public import LeanCert.Validity.Integration
 public import LeanCert.Validity.IntegrationDyadic
+meta import LeanCert.Validity.Integration
 meta import LeanCert.Validity.IntegrationDyadic
 
 /-!
