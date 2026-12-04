@@ -9,6 +9,7 @@ public import Lean
 public import Mathlib.Tactic.Linter.UnusedTactic
 public import LeanCert.Tactic.IntervalAuto
 public import LeanCert.Engine.Search.CounterExample
+public meta import Mathlib.Data.Finset.Sort
 public meta import Mathlib.Tactic.Linter.UnusedTactic
 public meta import LeanCert.Tactic.IntervalAuto
 public meta import LeanCert.Engine.Search.CounterExample
@@ -45,6 +46,9 @@ example : ∀ x ∈ Set.Icc (0 : ℝ) 1, x * x ≤ 1 := by
 
 A returned counter-example is a concrete rational point whose checked singleton
 enclosure lies wholly in the violating region.
+
+For an explicit `Expr.eval ρ e`, the search checks the environment at every index
+used by `e`. Index `0` must denote the bound variable and other indices must be zero.
 -/
 
 public noncomputable meta section
@@ -97,24 +101,23 @@ private def mkBox (lo hi : ℚ) : Box :=
 
 /-- Reify a function expression to AST -/
 private def reifyFunc (func : Lean.Expr) : TacticM LBExpr := do
-  -- func is (fun x => body)
-  lambdaTelescope func fun _vars body => do
-    let fn := body.getAppFn
-    if fn.isConstOf ``LeanCert.Core.Expr.eval then
-      let args := body.getAppArgs
-      if args.size ≥ 2 then
-        -- Already an Expr.eval - extract the AST
-        let astExpr := args[1]!
-        -- Evaluate to get the actual Expr value
-        let astVal ← unsafe evalExpr LBExpr (mkConst ``LeanCert.Core.Expr) astExpr
-        return astVal
-      else
-        throwError "interval_refute: Unexpected Expr.eval structure"
-    else
-      -- Raw expression - use the reifier
-      let astExpr := (← LeanCert.Meta.reifyWithReport func).expr
+  lambdaTelescope func fun vars body => do
+    if body.getAppFn.isConstOf ``LeanCert.Core.Expr.eval then
+      let #[env, astExpr] := body.getAppArgs
+        | throwError "interval_refute: Unexpected Expr.eval structure"
+      let #[x] := vars
+        | throwError "interval_refute: Expected one bound variable"
       let astVal ← unsafe evalExpr LBExpr (mkConst ``LeanCert.Core.Expr) astExpr
+      -- A singleton search box assigns the bound variable at index 0 and zero elsewhere.
+      for index in astVal.freeVars.sort do
+        let expected ← if index == 0 then pure x else mkNumeral (← inferType x) 0
+        let actual ← instantiateMVars (mkApp env (mkNatLit index))
+        if actual.hasExprMVar || !(← isDefEq actual expected) then
+          throwError "interval_refute: Expr.eval uses a different environment at index {index}"
       return astVal
+    else
+      let astExpr := (← LeanCert.Meta.reifyWithReport func).expr
+      unsafe evalExpr LBExpr (mkConst ``LeanCert.Core.Expr) astExpr
 
 /-! ## Main tactic implementation -/
 
