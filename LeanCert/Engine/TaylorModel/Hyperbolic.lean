@@ -1029,7 +1029,7 @@ theorem tmSinh_correct (J : IntervalRat) (n : ℕ) :
       have he_le_3 : Real.exp 1 ≤ 3 := by have h := Real.exp_one_lt_d9; linarith
       calc Real.exp (radius : ℝ)
           ≤ Real.exp (Nat.ceil radius : ℝ) := Real.exp_le_exp.mpr (by exact_mod_cast Nat.le_ceil radius)
-        _ = Real.exp 1 ^ (Nat.ceil radius) := by rw [← Real.exp_nat_mul, mul_one]
+        _ = Real.exp 1 ^ (Nat.ceil radius) := by rw [← Real.exp_natCast_mul, mul_one]
         _ ≤ 3 ^ (Nat.ceil radius) := by
             apply pow_le_pow_left₀ (le_of_lt (Real.exp_pos 1))
             exact he_le_3
@@ -1110,7 +1110,7 @@ theorem tmCosh_correct (J : IntervalRat) (n : ℕ) :
       have he_le_3 : Real.exp 1 ≤ 3 := by have h := Real.exp_one_lt_d9; linarith
       calc Real.exp (radius : ℝ)
           ≤ Real.exp (Nat.ceil radius : ℝ) := Real.exp_le_exp.mpr (by exact_mod_cast Nat.le_ceil radius)
-        _ = Real.exp 1 ^ (Nat.ceil radius) := by rw [← Real.exp_nat_mul, mul_one]
+        _ = Real.exp 1 ^ (Nat.ceil radius) := by rw [← Real.exp_natCast_mul, mul_one]
         _ ≤ 3 ^ (Nat.ceil radius) := by
             apply pow_le_pow_left₀ (le_of_lt (Real.exp_pos 1))
             exact he_le_3

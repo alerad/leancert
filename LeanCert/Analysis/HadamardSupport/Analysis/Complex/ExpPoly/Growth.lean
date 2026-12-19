@@ -56,7 +56,7 @@ private lemma exists_pow_eq_complex {n : ℕ} (hn : 0 < n) (w : ℂ) : ∃ z : �
     calc
       (Complex.exp (Complex.log w / n)) ^ n
           = Complex.exp ((n : ℂ) * (Complex.log w / n)) := by
-              simpa using (Complex.exp_nat_mul (Complex.log w / n) n).symm
+              simpa using (Complex.exp_natCast_mul n (Complex.log w / n)).symm
       _ = Complex.exp (Complex.log w) := by
             have : (n : ℂ) * (Complex.log w / n) = Complex.log w := by
               field_simp [hn0]

@@ -27,7 +27,7 @@ theorem hasDerivAt_thetaTermDeriv (u : ℝ) (n : ℕ) :
   have he := (((hasDerivAt_id u).const_mul 4).exp.const_mul
     (4 * (Real.pi * ((n : ℝ)+1)^2))).const_sub 1
   have h9 : Real.exp (9*u) = Real.exp u * Real.exp (4*u)^2 := by
-    rw [← Real.exp_nat_mul, ← Real.exp_add]; congr 1; ring
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]; congr 1; ring
   have h5 : Real.exp (5*u) = Real.exp u * Real.exp (4*u) := by
     rw [← Real.exp_add]; congr 1; ring
   convert! he.mul (hasDerivAt_thetaTerm u n) using 1

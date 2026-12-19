@@ -2,6 +2,7 @@ module
 
 public import LeanCert.Analysis.DBN.ZeroLimit
 public import LeanCert.Analysis.DBN.HeatShift
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
 /-!
 # Polynomial approximation and heat-limit zero control

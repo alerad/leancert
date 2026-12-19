@@ -15,7 +15,7 @@ natural cutoff, with ratio strictly below one when `a > 0`. -/
 theorem gaussian_le_geometric (a : ℝ) (ha : 0 ≤ a) (N k : ℕ) :
     Real.exp (-a * ((k+N : ℕ) : ℝ)^2) ≤
       Real.exp (-a * (N : ℝ)^2) * (Real.exp (-a * (2*(N : ℝ)+1)))^k := by
-  rw [← Real.exp_nat_mul, ← Real.exp_add]
+  rw [← Real.exp_natCast_mul, ← Real.exp_add]
   apply Real.exp_le_exp.mpr
   have hk : (k : ℝ) ≤ (k : ℝ)^2 := by exact_mod_cast (show k ≤ k^2 by nlinarith)
   push_cast

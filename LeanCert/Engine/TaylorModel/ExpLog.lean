@@ -291,7 +291,7 @@ theorem tmExp_correct (J : IntervalRat) (n : ℕ) :
               apply Real.exp_le_exp.mpr
               exact_mod_cast Nat.le_ceil radius
         _ = Real.exp 1 ^ (Nat.ceil radius) := by
-              rw [← Real.exp_nat_mul, mul_one]
+              rw [← Real.exp_natCast_mul, mul_one]
         _ ≤ 3 ^ (Nat.ceil radius) := by
               apply pow_le_pow_left₀ (le_of_lt (Real.exp_pos 1))
               exact he_le_3
