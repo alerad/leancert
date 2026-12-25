@@ -38,7 +38,7 @@ private theorem gaussianAverage_four_point_sq {c : ℝ} (hc : 0 < c)
     (show 0 ≤ d^32 * E^48 by positivity)
   have he (k : ℕ) : Real.exp (-c^2*(k : ℝ)) = E^k := by
     change Real.exp (-c^2*(k : ℝ)) = (Real.exp (-c^2))^k
-    rw [← Real.exp_nat_mul]; congr 1; ring
+    rw [← Real.exp_natCast_mul]; congr 1; ring
   have hA (k : ℕ) : gaussianAverage c k =
       d * E^(k^2) * (H (-c^2) (((k : ℝ)*y : ℝ)*I)).re := by
     rw [gaussianAverage_eq_H hc]

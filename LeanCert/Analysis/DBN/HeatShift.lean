@@ -68,7 +68,7 @@ theorem shiftIter_H_eq_integral (t a : ℝ) (n : ℕ) (z : ℂ) :
 theorem cosh_pow_le_heat_multiplier (a u : ℝ) (n : ℕ) :
     Real.cosh (a*u)^n ≤ Real.exp (((n : ℝ)*a^2/2)*u^2) := by
   have h := pow_le_pow_left₀ (Real.cosh_pos (a*u)).le (Real.cosh_le_exp_half_sq (a*u)) n
-  rw [← Real.exp_nat_mul] at h
+  rw [← Real.exp_natCast_mul] at h
   calc
     Real.cosh (a*u)^n ≤ Real.exp ((n : ℝ)*((a*u)^2/2)) := h
     _ = Real.exp (((n : ℝ)*a^2/2)*u^2) := by congr 1; ring

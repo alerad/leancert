@@ -300,7 +300,7 @@ where
       if let some bounds ← parseSetIccBounds e then
         return some bounds
       -- `whnf` stops at `{x | p x}` rather than reducing it to the lambda `p`.
-      if e.isAppOfArity ``setOf 2 then
+      if e.isAppOfArity ``Set.ofPred 2 then
         return ← parseSetIccLambda e.appArg!
       parseSetIccLambda e
 

@@ -82,11 +82,11 @@ theorem Phi_four_point_obstruction :
         (pow_le_pow_left₀ (Phi_pos (by norm_num)).le (Phi_upper_exp (by norm_num)) _)
         (pow_nonneg (Phi_pos (by norm_num)).le _) (Real.exp_pos _).le
     _ = Real.exp ((44+3-Real.exp 12) + 15*(44+1-Real.exp 4)) := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+      rw [← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
     _ < Real.exp (10*(-4) + 6*(-4*Real.exp 8)) := Real.exp_lt_exp.mpr hex
     _ = (Real.exp (-4*Real.exp (4*0)))^10 *
         (Real.exp (-4*Real.exp (4*2)))^6 := by
-      rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+      rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
     _ ≤ (Phi 0)^10 * (Phi 2)^6 := by
       exact mul_le_mul
         (pow_le_pow_left₀ (Real.exp_pos _).le (Phi_lower_exp (by norm_num)) _)

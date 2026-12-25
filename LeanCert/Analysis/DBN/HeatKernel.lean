@@ -34,7 +34,7 @@ private theorem term_rewrite (u : ℝ) (n : ℕ) :
         3*(Real.pi*((n : ℝ)+1)^2*Real.exp (4*u))) * Real.exp u *
         Real.exp (-(Real.pi*((n : ℝ)+1)^2*Real.exp (4*u))) := by
   have h9 : Real.exp (9*u) = Real.exp (4*u)^2 * Real.exp u := by
-    rw [← Real.exp_nat_mul, ← Real.exp_add]
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]
     congr 1
     ring
   have h5 : Real.exp (5*u) = Real.exp (4*u) * Real.exp u := by

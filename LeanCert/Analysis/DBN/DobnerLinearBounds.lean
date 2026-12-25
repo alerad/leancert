@@ -130,7 +130,7 @@ theorem real_Gamma_le_exp_sq (ε : ℝ) (hε : 0 < ε) :
   calc
     _ ≤ (n : ℝ)^n := hG.trans (by exact_mod_cast Nat.factorial_le_pow n)
     _ = Real.exp ((n : ℝ)*Real.log (n : ℝ)) := by
-      rw [Real.exp_nat_mul, Real.exp_log hnp]
+      rw [Real.exp_natCast_mul, Real.exp_log hnp]
     _ ≤ Real.exp (ε*q^2+2*A^2/ε) := Real.exp_le_exp.mpr hnlog
     _ = _ := by rw [Real.exp_add]; ring
 

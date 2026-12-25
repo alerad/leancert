@@ -85,7 +85,7 @@ theorem translate_convergence {a : ℝ} (ha : 0 < a) {τ : ℕ → ℝ}
     (by simpa using (envelope_hasSum 0).summable : Summable envelope).mul_left _
   have hb (k : ℕ) : 0 ≤ M k := mul_nonneg (Real.exp_pos _).le (envelope_nonneg k)
   have he (k : ℕ) : Tendsto (fun n => e n k) atTop (𝓝 0) := by
-    have h := (show Continuous (fun z : Circle => (z : ℂ)) from continuous_subtype_val).tendsto 1 |>.comp (hτ k)
+    have h := (show Continuous (fun z : Circle => (z : ℂ)) from continuous_subtypeVal).tendsto 1 |>.comp (hτ k)
     simpa [e] using (tendsto_const_nhds (x := M k)).mul (h.sub (tendsto_const_nhds (x := (1 : ℂ)))).norm
   have hlim : Tendsto (fun n => ∑' k, e n k) atTop (𝓝 0) := by
     have h := tendsto_tsum_of_dominated_convergence (hM.mul_right 2) he

@@ -3,6 +3,7 @@ module
 public import LeanCert.Analysis.DBN.PolynomialApproximation
 public import LeanCert.Analysis.DBN.PolynomialHeatTransfer
 public import LeanCert.Analysis.DBN.HeatShift
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
 /-! Transfer finite polynomial strip contraction to the actual entire H₀. -/
 
